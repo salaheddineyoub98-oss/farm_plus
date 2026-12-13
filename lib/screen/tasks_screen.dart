@@ -219,38 +219,6 @@ class _TasksScreenState extends State<TasksScreen> {
         ),
       ),
 
-      // Navigation inférieure
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: 3,
-        selectedItemColor: green,
-        unselectedItemColor: Colors.grey,
-        selectedFontSize: 10,
-        unselectedFontSize: 10,
-
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: 'Accueil',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.pets_outlined),
-            label: 'Animaux',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.spa_outlined),
-            label: 'Cultures',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.task_alt),
-            label: 'Tâches',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.more_horiz),
-            label: 'Plus',
-          ),
-        ],
-      ),
     );
   }
 }
