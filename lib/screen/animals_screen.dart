@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../modles/animal.dart';
 import 'animal_details_screen.dart';
@@ -75,12 +76,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
         animals.add(animal);
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Animal ajouté avec succès !'),
-          backgroundColor: green,
-        ),
-      );
+      _showMessage('Animal ajouté avec succès !');
     }
   }
 
@@ -95,16 +91,60 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
         animals[index] = updatedAnimal;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Animal modifié avec succès !'),
-          backgroundColor: green,
-        ),
-      );
+      _showMessage('Animal modifié avec succès !');
     }
   }
 
-  // Formulaire commun pour ajouter et modifier
+  // Supprimer un animal
+  Future<void> _deleteAnimal(int index) async {
+    final animal = animals[index];
+
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Supprimer un animal'),
+          content: Text(
+            'Voulez-vous vraiment supprimer ${animal.name} ?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Annuler'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Supprimer'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm == true && mounted) {
+      setState(() {
+        animals.removeAt(index);
+      });
+
+      _showMessage('Animal supprimé avec succès !');
+    }
+  }
+
+  // Message de confirmation
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: green,
+      ),
+    );
+  }
+
+  // Formulaire commun : Ajouter et Modifier
   Future<Animal?> _showAnimalForm({Animal? animal}) async {
     final formKey = GlobalKey<FormState>();
 
@@ -242,7 +282,6 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                         controller: productionController,
                         decoration: const InputDecoration(
                           labelText: 'Production',
-                          hintText: 'Ex: 25 L/jour',
                           border: OutlineInputBorder(),
                         ),
                         validator: (value) {
@@ -298,7 +337,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                   ),
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
-                      final String icon = selectedType == 'Vache'
+                      final icon = selectedType == 'Vache'
                           ? '🐄'
                           : selectedType == 'Mouton'
                               ? '🐑'
@@ -453,6 +492,13 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                                 ),
                                 onPressed: () =>
                                     _showEditAnimalDialog(index),
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.delete,
+                                  color: Colors.red,
+                                ),
+                                onPressed: () => _deleteAnimal(index),
                               ),
                               const Icon(
                                 Icons.arrow_forward_ios,

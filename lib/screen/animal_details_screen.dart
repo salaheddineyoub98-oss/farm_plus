@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import '../modles/animal.dart';
 
 class AnimalDetailsScreen extends StatelessWidget {
-  const AnimalDetailsScreen({super.key});
+  final Animal animal;
+
+  const AnimalDetailsScreen({
+    super.key,
+    required this.animal,
+  });
 
   static const Color green = Color(0xFF249B55);
   static const Color lightGreen = Color(0xFFE8F6EC);
@@ -57,13 +63,6 @@ class AnimalDetailsScreen extends StatelessWidget {
                 child: Stack(
                   children: [
 
-                    const Center(
-                      child: Text(
-                        '🐄',
-                        style: TextStyle(fontSize: 65),
-                      ),
-                    ),
-
                     Positioned(
                       bottom: 0,
                       left: 0,
@@ -80,14 +79,14 @@ class AnimalDetailsScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const Positioned(
+                    Positioned(
                       top: 35,
                       left: 0,
                       right: 0,
                       child: Center(
                         child: Text(
-                          '🐄',
-                          style: TextStyle(fontSize: 55),
+                          animal.icon,
+                          style: const TextStyle(fontSize: 65),
                         ),
                       ),
                     ),
@@ -102,9 +101,9 @@ class AnimalDetailsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
 
-                  const Text(
-                    'Vache 1',
-                    style: TextStyle(
+                  Text(
+                    animal.name,
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
@@ -121,9 +120,9 @@ class AnimalDetailsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
 
-                    child: const Text(
-                      'Bonne santé',
-                      style: TextStyle(
+                    child: Text(
+                      animal.health,
+                      style: const TextStyle(
                         color: green,
                         fontWeight: FontWeight.w500,
                       ),
@@ -134,11 +133,14 @@ class AnimalDetailsScreen extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              // Informations
-              _infoRow('Race', 'Holstein'),
-              _infoRow('Âge', '3 ans'),
-              _infoRow('Poids', '600 kg'),
-              _infoRow('Production', '25 L/jour'),
+              // Informations dynamiques
+              _infoRow('Race', animal.breed),
+              _infoRow('Âge', '${animal.age} ans'),
+              _infoRow(
+                'Poids',
+                '${animal.weight.toStringAsFixed(0)} kg',
+              ),
+              _infoRow('Production', animal.production),
 
               const SizedBox(height: 30),
 

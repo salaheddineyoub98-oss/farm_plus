@@ -1,14 +1,14 @@
 class Animal {
-  String name;
-  String type;
-  String icon;
-  String breed;
-  int age;
-  double weight;
-  String production;
-  String health;
+  final String name;
+  final String type;
+  final String icon;
+  final String breed;
+  final int age;
+  final double weight;
+  final String production;
+  final String health;
 
-  Animal({
+  const Animal({
     required this.name,
     required this.type,
     required this.icon,
