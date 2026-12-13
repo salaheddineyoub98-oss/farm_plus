@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dashboard_screen.dart';
+import 'animal_details_screen.dart';
 
 class AnimalsScreen extends StatelessWidget {
   const AnimalsScreen({super.key});
@@ -18,11 +20,9 @@ class AnimalsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-
       body: SafeArea(
         child: Column(
           children: [
-
             // En-tête
             Padding(
               padding: const EdgeInsets.symmetric(
@@ -32,9 +32,7 @@ class AnimalsScreen extends StatelessWidget {
               child: Row(
                 children: [
                   const Icon(Icons.arrow_back),
-
                   const Spacer(),
-
                   const Text(
                     '🌿 FARM+',
                     style: TextStyle(
@@ -43,9 +41,7 @@ class AnimalsScreen extends StatelessWidget {
                       color: green,
                     ),
                   ),
-
                   const Spacer(),
-
                   const SizedBox(width: 24),
                 ],
               ),
@@ -71,83 +67,82 @@ class AnimalsScreen extends StatelessWidget {
             // Liste des animaux
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                ),
-
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 itemCount: animals.length,
-
                 itemBuilder: (context, index) {
                   final animal = animals[index];
 
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-
-                    padding: const EdgeInsets.all(12),
-
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: Colors.grey.shade300,
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const AnimalDetailsScreen(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: Colors.grey.shade300,
+                        ),
                       ),
-                    ),
-
-                    child: Row(
-                      children: [
-
-                        // Icône animal
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: lightGreen,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              animal['icon']!,
-                              style: const TextStyle(
-                                fontSize: 25,
+                      child: Row(
+                        children: [
+                          // Icône animal
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: lightGreen,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                animal['icon']!,
+                                style: const TextStyle(fontSize: 25),
                               ),
                             ),
                           ),
-                        ),
 
-                        const SizedBox(width: 12),
+                          const SizedBox(width: 12),
 
-                        // Informations
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                animal['name']!,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
+                          // Informations
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  animal['name']!,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                  ),
                                 ),
-                              ),
-
-                              const SizedBox(height: 4),
-
-                              Text(
-                                animal['type']!,
-                                style: const TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: 12,
+                                const SizedBox(height: 4),
+                                Text(
+                                  animal['type']!,
+                                  style: const TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: 12,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
 
-                        const Icon(
-                          Icons.chevron_right,
-                          color: Colors.grey,
-                        ),
-                      ],
+                          const Icon(
+                            Icons.chevron_right,
+                            color: Colors.grey,
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -168,7 +163,6 @@ class AnimalsScreen extends StatelessWidget {
                       ),
                     );
                   },
-
                   style: ElevatedButton.styleFrom(
                     backgroundColor: green,
                     foregroundColor: Colors.white,
@@ -176,7 +170,6 @@ class AnimalsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-
                   child: const Text(
                     '+ Ajouter un animal',
                     style: TextStyle(
@@ -198,7 +191,16 @@ class AnimalsScreen extends StatelessWidget {
         unselectedItemColor: Colors.grey,
         selectedFontSize: 10,
         unselectedFontSize: 10,
-
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const DashboardScreen(),
+              ),
+            );
+          }
+        },
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),

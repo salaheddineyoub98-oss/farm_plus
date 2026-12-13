@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'animals_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -181,6 +182,16 @@ class DashboardScreen extends StatelessWidget {
         unselectedItemColor: Colors.grey,
         selectedFontSize: 10,
         unselectedFontSize: 10,
+        onTap: (index) {
+  if (index == 1) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AnimalsScreen(),
+      ),
+    );
+  }
+},
 
         items: const [
           BottomNavigationBarItem(
