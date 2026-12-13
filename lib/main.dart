@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
-
+import 'screen/dashboard_screen.dart';
 void main() {
   runApp(const FarmApp());
 }
@@ -15,21 +15,7 @@ class FarmApp extends StatelessWidget {
       title: 'FARM++',
       theme: AppTheme.lightTheme,
 
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('FARM++'),
-        ),
-        body: Center(
-          child: Text(
-            'Bienvenue dans FARM++',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF249B55),
-            ),
-          ),
-        ),
-      ),
-    );
+      home: const DashboardScreen(),
+          );
   }
 }
