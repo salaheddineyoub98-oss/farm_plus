@@ -4,6 +4,7 @@ import 'screen/dashboard_screen.dart';
 import 'screen/cultures_screen.dart';
 import 'screen/irrigation_screen.dart';
 import 'screen/tasks_screen.dart';
+import 'screen/reports_screen.dart';
 void main() {
   runApp(const FarmApp());
 }
@@ -18,7 +19,7 @@ class FarmApp extends StatelessWidget {
       title: 'FARM++',
       theme: AppTheme.lightTheme,
 
-    home: const TasksScreen(),
+    home: const ReportsScreen(),
           );
   }
 }
