@@ -69,7 +69,10 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
 
   // Ajouter un animal
   Future<void> _showAddAnimalDialog() async {
-    final animal = await _showAnimalForm();
+    final animal = await showDialog<Animal>(
+      context: context,
+      builder: (context) => const AnimalFormDialog(),
+    );
 
     if (animal != null && mounted) {
       setState(() {
@@ -84,7 +87,10 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
   Future<void> _showEditAnimalDialog(int index) async {
     final animal = animals[index];
 
-    final updatedAnimal = await _showAnimalForm(animal: animal);
+    final updatedAnimal = await showDialog<Animal>(
+      context: context,
+      builder: (context) => AnimalFormDialog(animal: animal),
+    );
 
     if (updatedAnimal != null && mounted) {
       setState(() {
@@ -142,239 +148,6 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
         backgroundColor: green,
       ),
     );
-  }
-
-  // Formulaire commun : Ajouter et Modifier
-  Future<Animal?> _showAnimalForm({Animal? animal}) async {
-    final formKey = GlobalKey<FormState>();
-
-    final nameController =
-        TextEditingController(text: animal?.name ?? '');
-    final breedController =
-        TextEditingController(text: animal?.breed ?? '');
-    final ageController =
-        TextEditingController(text: animal?.age.toString() ?? '');
-    final weightController =
-        TextEditingController(text: animal?.weight.toString() ?? '');
-    final productionController =
-        TextEditingController(text: animal?.production ?? '');
-
-    String selectedType = animal?.type ?? 'Vache';
-    String selectedHealth = animal?.health ?? 'Bonne santé';
-
-    final result = await showDialog<Animal>(
-      context: context,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: Text(
-                animal == null
-                    ? 'Ajouter un animal'
-                    : 'Modifier un animal',
-              ),
-              content: SingleChildScrollView(
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextFormField(
-                        controller: nameController,
-                        decoration: const InputDecoration(
-                          labelText: 'Nom de l’animal',
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Entrez le nom';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      DropdownButtonFormField<String>(
-                        value: selectedType,
-                        decoration: const InputDecoration(
-                          labelText: 'Type',
-                          border: OutlineInputBorder(),
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'Vache',
-                            child: Text('Vache 🐄'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Mouton',
-                            child: Text('Mouton 🐑'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Poule',
-                            child: Text('Poule 🐔'),
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            setDialogState(() {
-                              selectedType = value;
-                            });
-                          }
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      TextFormField(
-                        controller: breedController,
-                        decoration: const InputDecoration(
-                          labelText: 'Race',
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Entrez la race';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      TextFormField(
-                        controller: ageController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'Âge (ans)',
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null ||
-                              int.tryParse(value) == null ||
-                              int.parse(value) < 0) {
-                            return 'Âge invalide';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      TextFormField(
-                        controller: weightController,
-                        keyboardType:
-                            const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Poids (kg)',
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null ||
-                              double.tryParse(value) == null ||
-                              double.parse(value) <= 0) {
-                            return 'Poids invalide';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      TextFormField(
-                        controller: productionController,
-                        decoration: const InputDecoration(
-                          labelText: 'Production',
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Entrez la production';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 12),
-
-                      DropdownButtonFormField<String>(
-                        value: selectedHealth,
-                        decoration: const InputDecoration(
-                          labelText: 'État de santé',
-                          border: OutlineInputBorder(),
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'Bonne santé',
-                            child: Text('Bonne santé'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'Malade',
-                            child: Text('Malade'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'En observation',
-                            child: Text('En observation'),
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            setDialogState(() {
-                              selectedHealth = value;
-                            });
-                          }
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Annuler'),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      final icon = selectedType == 'Vache'
-                          ? '🐄'
-                          : selectedType == 'Mouton'
-                              ? '🐑'
-                              : '🐔';
-
-                      final newAnimal = Animal(
-                        name: nameController.text.trim(),
-                        type: selectedType,
-                        icon: icon,
-                        breed: breedController.text.trim(),
-                        age: int.parse(ageController.text),
-                        weight: double.parse(weightController.text),
-                        production: productionController.text.trim(),
-                        health: selectedHealth,
-                      );
-
-                      Navigator.pop(dialogContext, newAnimal);
-                    }
-                  },
-                  child: Text(
-                    animal == null ? 'Ajouter' : 'Enregistrer',
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-
-    nameController.dispose();
-    breedController.dispose();
-    ageController.dispose();
-    weightController.dispose();
-    productionController.dispose();
-
-    return result;
   }
 
   @override
@@ -523,6 +296,269 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+// Formulaire indépendant pour ajouter et modifier un animal
+
+class AnimalFormDialog extends StatefulWidget {
+  final Animal? animal;
+
+  const AnimalFormDialog({
+    super.key,
+    this.animal,
+  });
+
+  @override
+  State<AnimalFormDialog> createState() => _AnimalFormDialogState();
+}
+
+class _AnimalFormDialogState extends State<AnimalFormDialog> {
+  static const Color green = Color(0xFF249B55);
+
+  final formKey = GlobalKey<FormState>();
+
+  late final TextEditingController nameController;
+  late final TextEditingController breedController;
+  late final TextEditingController ageController;
+  late final TextEditingController weightController;
+  late final TextEditingController productionController;
+
+  late String selectedType;
+  late String selectedHealth;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final animal = widget.animal;
+
+    nameController =
+        TextEditingController(text: animal?.name ?? '');
+    breedController =
+        TextEditingController(text: animal?.breed ?? '');
+    ageController =
+        TextEditingController(text: animal?.age.toString() ?? '');
+    weightController =
+        TextEditingController(text: animal?.weight.toString() ?? '');
+    productionController =
+        TextEditingController(text: animal?.production ?? '');
+
+    selectedType = animal?.type ?? 'Vache';
+    selectedHealth = animal?.health ?? 'Bonne santé';
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    breedController.dispose();
+    ageController.dispose();
+    weightController.dispose();
+    productionController.dispose();
+
+    super.dispose();
+  }
+
+  void _saveAnimal() {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    final String icon = selectedType == 'Vache'
+        ? '🐄'
+        : selectedType == 'Mouton'
+            ? '🐑'
+            : '🐔';
+
+    final animal = Animal(
+      name: nameController.text.trim(),
+      type: selectedType,
+      icon: icon,
+      breed: breedController.text.trim(),
+      age: int.parse(ageController.text),
+      weight: double.parse(weightController.text),
+      production: productionController.text.trim(),
+      health: selectedHealth,
+    );
+
+    Navigator.pop(context, animal);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(
+        widget.animal == null
+            ? 'Ajouter un animal'
+            : 'Modifier un animal',
+      ),
+      content: SingleChildScrollView(
+        child: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: nameController,
+                decoration: const InputDecoration(
+                  labelText: 'Nom de l’animal',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Entrez le nom';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              DropdownButtonFormField<String>(
+                value: selectedType,
+                decoration: const InputDecoration(
+                  labelText: 'Type',
+                  border: OutlineInputBorder(),
+                ),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'Vache',
+                    child: Text('Vache 🐄'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Mouton',
+                    child: Text('Mouton 🐑'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Poule',
+                    child: Text('Poule 🐔'),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      selectedType = value;
+                    });
+                  }
+                },
+              ),
+              const SizedBox(height: 12),
+
+              TextFormField(
+                controller: breedController,
+                decoration: const InputDecoration(
+                  labelText: 'Race',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Entrez la race';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              TextFormField(
+                controller: ageController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Âge (ans)',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null ||
+                      int.tryParse(value ?? '') == null ||
+                      int.parse(value!) < 0) {
+                    return 'Âge invalide';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              TextFormField(
+                controller: weightController,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(
+                  labelText: 'Poids (kg)',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null ||
+                      double.tryParse(value) == null ||
+                      double.parse(value!) <= 0) {
+                    return 'Poids invalide';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              TextFormField(
+                controller: productionController,
+                decoration: const InputDecoration(
+                  labelText: 'Production',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Entrez la production';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              DropdownButtonFormField<String>(
+                value: selectedHealth,
+                decoration: const InputDecoration(
+                  labelText: 'État de santé',
+                  border: OutlineInputBorder(),
+                ),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'Bonne santé',
+                    child: Text('Bonne santé'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Malade',
+                    child: Text('Malade'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'En observation',
+                    child: Text('En observation'),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      selectedHealth = value;
+                    });
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Annuler'),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: green,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: _saveAnimal,
+          child: Text(
+            widget.animal == null ? 'Ajouter' : 'Enregistrer',
+          ),
+        ),
+      ],
     );
   }
 }
